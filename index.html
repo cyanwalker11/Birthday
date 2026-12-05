@@ -2,83 +2,128 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#160f24">
-<title>Birthday Surprise — Make their day magical</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171326">
+<title>Birthday Moments — Make a Surprise</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#120d1d;--panel:#21172e;--pink:#ff78ad;--peach:#ffc49b;--text:#fff7fb;--muted:#c9b8cc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 5%,#482341 0,transparent 32%),radial-gradient(circle at 5% 35%,#29204a 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{max-width:1120px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:800;letter-spacing:.3px}.logo span{color:var(--pink)}.nav{color:var(--muted);font-size:14px}
-main{max-width:1120px;margin:auto;padding:42px 24px 80px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;min-height:520px}
-.eyebrow{display:inline-block;border:1px solid #74405f;border-radius:999px;padding:8px 13px;color:#ffd1e3;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
-h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-2.5px;margin:22px 0 18px}.gradient{background:linear-gradient(90deg,#ff8dbb,#ffd0a8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--muted);font-size:17px;line-height:1.7;max-width:540px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-button,.button{border:0;border-radius:14px;padding:14px 20px;font-weight:750;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.primary{background:linear-gradient(110deg,var(--pink),var(--peach));color:#281323;box-shadow:0 10px 30px #ff78ad33}.secondary{background:#ffffff10;color:var(--text);border:1px solid #ffffff25}
-.scene{min-height:390px;border:1px solid #ffffff20;border-radius:30px;background:linear-gradient(145deg,#432344,#211c3d 55%,#171329);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 25px 80px #0006}
-.scene:before,.scene:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.7}.scene:before{width:220px;height:220px;background:#ff79ae33;top:-80px;right:-50px}.scene:after{width:190px;height:190px;background:#ffc49b22;bottom:-75px;left:-55px}
-.cake-wrap{position:relative;text-align:center;z-index:1}.cake{font-size:112px;filter:drop-shadow(0 15px 22px #0007);animation:float 3s ease-in-out infinite}.cake-caption{font-family:Georgia,serif;font-size:27px;color:#ffe0ec;margin-top:8px}.spark{position:absolute;font-size:24px;animation:twinkle 2s infinite alternate}.s1{top:16%;left:17%}.s2{top:25%;right:15%;animation-delay:.5s}.s3{bottom:18%;right:20%;animation-delay:1s}.s4{bottom:24%;left:15%;animation-delay:.8s}
-@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}@keyframes twinkle{to{transform:scale(1.4) rotate(20deg);opacity:.5}}
-.section-title{text-align:center;margin:70px 0 28px}.section-title h2{font-size:34px;margin:0 0 10px}.section-title p{color:var(--muted);margin:0}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:#ffffff09;border:1px solid #ffffff16;border-radius:20px;padding:22px}.feature .emoji{font-size:28px}.feature h3{margin:12px 0 7px}.feature p{color:var(--muted);line-height:1.55;font-size:14px;margin:0}
-.builder{margin-top:76px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}.builder-intro h2{font-size:38px;line-height:1.1;margin:0 0 14px}.builder-intro p{color:var(--muted);line-height:1.7}.form-card{background:#ffffff0d;border:1px solid #ffffff20;border-radius:24px;padding:24px}
-label{display:block;font-size:13px;color:#f4dce8;margin:15px 0 7px}input,textarea{width:100%;padding:13px 14px;border:1px solid #ffffff25;border-radius:12px;background:#130f20;color:white;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--pink)}textarea{min-height:100px;resize:vertical}.hint{font-size:12px;color:#bdaec3;margin-top:7px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{margin-top:15px;color:#ffd1e3;font-size:13px;line-height:1.5}
-footer{border-top:1px solid #ffffff18;text-align:center;padding:25px;color:#a99bad;font-size:13px;margin-top:70px}
-@media(max-width:760px){.hero,.builder{grid-template-columns:1fr}.hero{padding-top:15px;gap:28px}.scene{min-height:310px}.features{grid-template-columns:1fr}.nav{display:none}main{padding-top:20px}.builder-intro h2{font-size:32px}.form-row{grid-template-columns:1fr}}
+:root{--bg:#171326;--panel:#211b35;--text:#fff8f2;--muted:#c9bfd7;--accent:#f6a7c1;--accent2:#d9b7ff;--line:#ffffff20;--shadow:0 20px 60px #08051180}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#53365f 0,transparent 38%),radial-gradient(ellipse at 90% 30%,#44345c 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1100px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-weight:850;letter-spacing:.04em}.brand span{color:var(--accent)}.tag{font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:99px}.hero{text-align:center;padding:52px 0 34px}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(2.7rem,8vw,5.6rem);line-height:.98;margin:16px auto;max-width:850px}.hero h1 em{color:var(--accent);font-weight:500}.hero p{max-width:620px;margin:18px auto;color:var(--muted);line-height:1.7}.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-size:.82rem;color:#e8dced}.layout{display:grid;grid-template-columns:1fr .85fr;gap:22px;align-items:start;padding:12px 0 70px}.panel{background:linear-gradient(145deg,#ffffff10,#ffffff05);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}.panel h2{font-family:Georgia,serif;font-size:1.8rem;margin:0 0 7px}.sub{color:var(--muted);font-size:.9rem;line-height:1.6;margin:0 0 22px}.field{margin:15px 0}.field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:8px}.field input,.field textarea,.field select{width:100%;background:#120e20;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.theme-choice{border:1px solid var(--line);border-radius:13px;padding:10px 5px;text-align:center;background:#ffffff08;color:var(--text);font-size:.78rem}.theme-choice.active{border-color:var(--accent);background:#f6a7c122;box-shadow:0 0 0 1px var(--accent)}.swatch{display:block;width:100%;height:34px;border-radius:8px;margin-bottom:7px}.hint{font-size:.76rem;color:var(--muted);line-height:1.5}.primary,.secondary{border:0;border-radius:13px;padding:14px 18px;font-weight:800}.primary{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#24162c;width:100%;box-shadow:0 10px 30px #f6a7c133}.secondary{background:#ffffff12;color:var(--text);border:1px solid var(--line)}.primary:disabled{opacity:.55;cursor:wait}.preview{position:sticky;top:18px;overflow:hidden}.preview-art{min-height:380px;border-radius:18px;background:linear-gradient(145deg,#382447,#171326);display:flex;align-items:center;justify-content:center;text-align:center;padding:26px;position:relative;overflow:hidden}.preview-art:before,.preview-art:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;filter:blur(2px);background:#f6a7c133;top:-70px;right:-50px}.preview-art:after{background:#d9b7ff22;top:auto;right:auto;bottom:-90px;left:-50px}.preview-inner{position:relative;z-index:1}.preview-cake{font-size:4rem;filter:drop-shadow(0 12px 18px #0007)}.preview-title{font:clamp(2rem,5vw,3rem) Georgia,serif;margin:12px 0}.preview-note{color:#e5d9ec;line-height:1.6}.preview-foot{color:var(--muted);font-size:.78rem;margin-top:20px}.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.step{font-size:.75rem;border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--muted)}.status{margin-top:14px;padding:12px;border-radius:12px;background:#ffffff10;color:var(--muted);font-size:.86rem;line-height:1.5;display:none}.status.show{display:block}.status.error{color:#ffc0c0;background:#ff55551a}.status.success{color:#b8ffd0;background:#40d87918}.hidden{display:none!important}.experience{min-height:100vh;position:relative;overflow:hidden}.exp-top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.exp-screen{min-height:calc(100vh - 65px);display:grid;place-items:center;text-align:center;padding:30px 0 70px}.exp-card{width:min(780px,100%);padding:clamp(24px,5vw,55px);border:1px solid var(--line);border-radius:28px;background:#ffffff0b;backdrop-filter:blur(12px);box-shadow:var(--shadow);position:relative;overflow:hidden}.exp-card h1{font:clamp(2.8rem,9vw,6rem)/.98 Georgia,serif;margin:15px 0}.exp-card h1 span{color:var(--accent)}.exp-message{white-space:pre-wrap;color:#f0e5f1;line-height:1.8;font-size:1.05rem;max-width:620px;margin:18px auto}.big-cake{font-size:clamp(4rem,12vw,7rem);margin:10px}.candles{font-size:1.5rem;letter-spacing:.25em}.action-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:24px 0}.gallery img,.gallery video{width:100%;height:190px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}.gallery audio{width:100%;grid-column:1/-1}.balloon{position:fixed;bottom:-100px;font-size:34px;animation:floatUp 10s linear infinite;pointer-events:none;opacity:.8}@keyframes floatUp{to{transform:translateY(-120vh) rotate(18deg);opacity:0}}.confetti{position:fixed;top:-12px;width:9px;height:15px;z-index:20;pointer-events:none;animation:fall 3.4s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}.footer{text-align:center;color:#a99db7;font-size:.75rem;padding:20px 0 35px}.notice{font-size:.78rem;color:#d7c9e1;line-height:1.5;margin-top:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{position:static;order:-1}.hero{padding-top:30px}.panel{padding:19px}.preview-art{min-height:260px}.two{grid-template-columns:1fr}.theme-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<header><div class="logo">🎂 Birthday<span>Surprise</span></div><div class="nav">Make a moment they’ll remember ✨</div></header>
-<main>
-<section class="hero">
- <div>
-  <span class="eyebrow">A little magic, made by you</span>
-  <h1>Turn a birthday into a <span class="gradient">beautiful surprise.</span></h1>
-  <p class="lead">Create a personal birthday experience with photos, heartfelt words, music and delightful little moments — then share it with someone special.</p>
-  <div class="actions"><a class="button primary" href="#create">Create a surprise <span aria-hidden="true">&nbsp;→</span></a><a class="button secondary" href="#how">See what’s inside</a></div>
- </div>
- <div class="scene" aria-label="Birthday cake illustration">
-  <span class="spark s1">✦</span><span class="spark s2">♡</span><span class="spark s3">✧</span><span class="spark s4">✦</span>
-  <div class="cake-wrap"><div class="cake">🎂</div><div class="cake-caption">A surprise just for you</div></div>
- </div>
-</section>
-<section id="how">
- <div class="section-title"><h2>Make it personal</h2><p>Little details that make the moment feel truly theirs.</p></div>
- <div class="features">
-  <article class="feature"><div class="emoji">📸</div><h3>Your memories</h3><p>Add favourite photos and short videos to make the surprise personal.</p></article>
-  <article class="feature"><div class="emoji">💌</div><h3>Your words</h3><p>Write a heartfelt note that appears as part of the experience.</p></article>
-  <article class="feature"><div class="emoji">🎶</div><h3>Your soundtrack</h3><p>Add a song to give the birthday moment its own atmosphere.</p></article>
-  <article class="feature"><div class="emoji">🕯️</div><h3>Make a wish</h3><p>Interactive cake and candle moments for the birthday person.</p></article>
-  <article class="feature"><div class="emoji">🎈</div><h3>Surprise effects</h3><p>Animated balloons, confetti and joyful transitions.</p></article>
-  <article class="feature"><div class="emoji">🔗</div><h3>One special link</h3><p>Share the finished birthday experience privately with its recipient.</p></article>
- </div>
-</section>
-<section class="builder" id="create">
- <div class="builder-intro"><span class="eyebrow">Start creating</span><h2>Make their day unforgettable.</h2><p>Enter a few details to begin. This first version is a design preview; online saving and unique share links will be connected in the next setup step.</p></div>
- <form class="form-card" id="birthdayForm">
-  <h3 style="margin:0 0 5px">Birthday details</h3>
-  <div class="form-row"><div><label for="recipient">Birthday person's name</label><input id="recipient" placeholder="e.g. Aanya" required maxlength="40"></div><div><label for="sender">Your name</label><input id="sender" placeholder="e.g. From Cyan" maxlength="40"></div></div>
-  <label for="message">Your birthday message</label><textarea id="message" placeholder="Write something special..." maxlength="1000"></textarea>
-  <div class="form-row"><div><label for="date">Birthday date</label><input id="date" type="date"></div><div><label for="theme">Surprise mood</label><input id="theme" placeholder="e.g. dreamy, funny"></div></div>
-  <label for="photos">Choose photos (preview only for now)</label><input id="photos" type="file" accept="image/*" multiple>
-  <div class="hint">You’ll be able to add music, videos and more in the next version.</div>
-  <button class="primary" type="submit" style="width:100%;margin-top:20px">Preview my birthday surprise ✨</button>
-  <div class="status" id="status" role="status" aria-live="polite"></div>
- </form>
-</section>
-</main>
-<footer>Made with love, for birthday moments. · Free birthday-only project</footer>
+<div id="creator">
+  <header class="wrap top"><div class="brand">BIRTHDAY<span>✦</span>MOMENTS</div><div class="tag">A little surprise, a big memory</div></header>
+  <main class="wrap">
+    <section class="hero"><div class="eyebrow">Make someone feel special</div><h1>Turn a birthday into a <em>beautiful memory.</em></h1><p>Create a personal birthday experience with photos, videos, music and little moments of magic. Then share one special link.</p><div class="pills"><span class="pill">✦ Personal message</span><span class="pill">♡ Photo memories</span><span class="pill">♫ Music</span><span class="pill">🎂 Interactive cake</span></div></section>
+    <section class="layout">
+      <div class="panel">
+        <h2>Create your surprise</h2><p class="sub">Fill in the details. Your birthday page will be created with its own shareable link.</p>
+        <form id="birthdayForm">
+          <div class="two">
+            <div class="field"><label for="recipient">Birthday person's name *</label><input id="recipient" maxlength="60" required placeholder="e.g. Ananya"></div>
+            <div class="field"><label for="sender">Your name</label><input id="sender" maxlength="60" placeholder="e.g. Your best friend"></div>
+          </div>
+          <div class="field"><label for="message">Your birthday message</label><textarea id="message" maxlength="1500" placeholder="Write something from your heart..."></textarea></div>
+          <div class="two">
+            <div class="field"><label for="date">Birthday date</label><input id="date" type="date"></div>
+            <div class="field"><label for="themeSelect">Choose a mood</label><select id="themeSelect"><option value="romantic">Romantic glow</option><option value="pastel">Pastel dream</option><option value="luxury">Black & gold</option><option value="playful">Fun & colourful</option></select></div>
+          </div>
+          <div class="field"><label>Pick your look</label><div class="theme-grid">
+            <button type="button" class="theme-choice active" data-theme="romantic"><span class="swatch" style="background:linear-gradient(120deg,#40233f,#f6a7c1)"></span>Romantic</button>
+            <button type="button" class="theme-choice" data-theme="pastel"><span class="swatch" style="background:linear-gradient(120deg,#b8e2df,#eac9e8)"></span>Pastel</button>
+            <button type="button" class="theme-choice" data-theme="luxury"><span class="swatch" style="background:linear-gradient(120deg,#090909,#c5a45d)"></span>Luxury</button>
+            <button type="button" class="theme-choice" data-theme="playful"><span class="swatch" style="background:linear-gradient(120deg,#ff8c70,#ffd56b)"></span>Playful</button>
+          </div></div>
+          <div class="field"><label for="media">Add photos or videos</label><input id="media" type="file" accept="image/*,video/mp4,video/webm" multiple><p class="hint">Up to 8 files. Keep each file under 20 MB for smoother uploads. Public media: anyone with its file URL may view it.</p></div>
+          <div class="field"><label for="music">Add background music (optional)</label><input id="music" type="file" accept="audio/*"><p class="hint">Upload music you have permission to share. The recipient can start playback after opening the page.</p></div>
+          <button class="primary" id="createBtn" type="submit">Create birthday surprise ✨</button>
+          <div class="status" id="formStatus" role="status"></div>
+          <p class="notice">By creating a page, you understand that its details and uploaded media are publicly accessible to anyone who has the birthday link or media URL. Do not upload private or sensitive content.</p>
+        </form>
+      </div>
+      <aside class="panel preview"><div class="preview-art" id="previewArt"><div class="preview-inner"><div class="eyebrow">A special day awaits</div><div class="preview-cake">🎂</div><div class="preview-title" id="previewTitle">Happy Birthday!</div><div class="preview-note" id="previewNote">A little page filled with big feelings, beautiful memories and a surprise just for you.</div><div class="preview-foot">MADE WITH ♡</div></div></div><div class="steps"><span class="step">01 · Create</span><span class="step">02 · Personalise</span><span class="step">03 · Share</span></div></aside>
+    </section>
+  </main><footer class="footer">Made for memories that deserve more than a message.</footer>
+</div>
+<div id="experience" class="experience hidden">
+  <div class="wrap exp-top"><div class="brand">BIRTHDAY<span>✦</span>MOMENTS</div><button class="secondary" id="musicToggle">♫ Play music</button></div>
+  <main class="wrap exp-screen"><article class="exp-card">
+    <div class="eyebrow" id="expEyebrow">TODAY IS ALL ABOUT YOU</div><div class="big-cake">🎂</div><div class="candles" id="candles">🕯️ 🕯️ 🕯️</div>
+    <h1>Happy Birthday,<br><span id="expName">Friend</span>!</h1>
+    <div class="exp-message" id="expMessage"></div>
+    <div class="action-row"><button class="primary" id="blowBtn" style="width:auto">Blow out the candles ✨</button><button class="secondary" id="surpriseBtn">Make it sparkle</button></div>
+    <div id="gallery" class="gallery"></div>
+    <div class="preview-foot" id="fromLine"></div>
+    <p class="notice">A little surprise made just for you ♡</p>
+  </article></main>
+</div>
 <script>
-document.getElementById('birthdayForm').addEventListener('submit', function(e){
- e.preventDefault();
- const name=document.getElementById('recipient').value.trim();
- const message=document.getElementById('message').value.trim();
- const sender=document.getElementById('sender').value.trim();
- const status=document.getElementById('status');
- if(!name){status.textContent="Please enter the birthday person's name.";return;}
- status.textContent=`Preview details saved in this page: Happy Birthday, ${name}! ${message ? "Your message is ready." : "You can add a personal message anytime."} ${sender ? "From "+sender+"." : ""} Next we’ll connect permanent storage and unique shareable links.`;
-});
+(() => {
+  const SUPABASE_URL = "https://zofndupaoackobchvdtb.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nOn8CgarMNjfeNG3Vb-SBw_rrwjg-m1";
+  const BUCKET = "birthday-media";
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const $ = id => document.getElementById(id);
+  const themes = {
+    romantic:{bg:"radial-gradient(ellipse at 20% 0%,#6d3e65 0,transparent 45%),linear-gradient(145deg,#211326,#3b1f39)",accent:"#f6a7c1",accent2:"#d9b7ff"},
+    pastel:{bg:"radial-gradient(ellipse at 20% 0%,#a9d9d2 0,transparent 48%),linear-gradient(145deg,#344451,#69516f)",accent:"#f5c4df",accent2:"#b8e2df"},
+    luxury:{bg:"radial-gradient(ellipse at 20% 0%,#6b572d 0,transparent 48%),linear-gradient(145deg,#080808,#29251d)",accent:"#e5c77b",accent2:"#f6e5b4"},
+    playful:{bg:"radial-gradient(ellipse at 20% 0%,#b64b5b 0,transparent 48%),linear-gradient(145deg,#3c1e55,#a64e59)",accent:"#ffd56b",accent2:"#ff9d87"}
+  };
+  let selectedTheme = "romantic", audioEl = null, candlesOut = false;
+  function status(message,type=""){const el=$("formStatus");el.textContent=message;el.className="status show "+type}
+  function slug(){const bytes=new Uint8Array(18);crypto.getRandomValues(bytes);return [...bytes].map(x=>x.toString(16).padStart(2,"0")).join("")}
+  function setTheme(name){selectedTheme=name;document.querySelectorAll(".theme-choice").forEach(b=>b.classList.toggle("active",b.dataset.theme===name));const t=themes[name];$("previewArt").style.background=t.bg;$("previewTitle").style.color=t.accent}
+  document.querySelectorAll(".theme-choice").forEach(b=>b.addEventListener("click",()=>{$("themeSelect").value=b.dataset.theme;setTheme(b.dataset.theme)}));
+  $("themeSelect").addEventListener("change",e=>setTheme(e.target.value));
+  $("recipient").addEventListener("input",e=>$("previewTitle").textContent=e.target.value.trim()?`For ${e.target.value.trim()}`:"Happy Birthday!");
+  $("message").addEventListener("input",e=>$("previewNote").textContent=e.target.value.trim()||"A little page filled with big feelings, beautiful memories and a surprise just for you.");
+  function safeName(s){return (s||"memory").normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").slice(0,70)}
+  async function uploadFile(file,folder){const path=`${folder}/${Date.now()}-${slug()}-${safeName(file.name)}`;const {error}=await supabase.storage.from(BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type||undefined});if(error)throw error;const {data}=supabase.storage.from(BUCKET).getPublicUrl(path);return {url:data.publicUrl,type:file.type.startsWith("video/")?"video":file.type.startsWith("audio/")?"audio":"image",name:file.name}}
+  $("birthdayForm").addEventListener("submit",async e=>{
+    e.preventDefault();const name=$("recipient").value.trim();if(!name){status("Please enter the birthday person's name.","error");return}
+    const files=[...$("media").files],musicFile=$("music").files[0];
+    if(files.length>8){status("Please choose no more than 8 photos/videos.","error");return}
+    if([...files,...(musicFile?[musicFile]:[])].some(f=>f.size>20*1024*1024)){status("One of your files is over 20 MB. Please choose smaller files.","error");return}
+    const btn=$("createBtn");btn.disabled=true;btn.textContent="Creating your surprise…";status("Getting everything ready. Please keep this page open.");
+    try{
+      const id=slug(),media=[];
+      for(let i=0;i<files.length;i++){status(`Uploading memory ${i+1} of ${files.length}…`);media.push(await uploadFile(files[i],id))}
+      if(musicFile){status("Uploading your music…");media.push(await uploadFile(musicFile,id))}
+      status("Saving birthday details…");
+      const row={slug:id,recipient_name:name,sender_name:$("sender").value.trim(),message:$("message").value.trim(),birthday_date:$("date").value||null,theme:selectedTheme,media};
+      const {error}=await supabase.from("birthdays").insert(row);if(error)throw error;
+      const link=`${location.origin}${location.pathname}?id=${encodeURIComponent(id)}`;
+      status("Your birthday surprise is ready! Copy the link below and share it.", "success");
+      const linkBox=document.createElement("div");linkBox.style.cssText="margin-top:12px;display:grid;gap:8px";
+      const input=document.createElement("input");input.readOnly=true;input.value=link;input.style.cssText="width:100%;padding:12px;border-radius:10px;background:#120e20;color:white;border:1px solid #ffffff33";
+      const copy=document.createElement("button");copy.className="secondary";copy.textContent="Copy birthday link";copy.type="button";copy.onclick=async()=>{try{await navigator.clipboard.writeText(link);copy.textContent="Copied! ✓"}catch{input.select();document.execCommand("copy");copy.textContent="Copied! ✓"}};
+      const open=document.createElement("button");open.className="primary";open.textContent="Open birthday page";open.type="button";open.onclick=()=>location.href=link;
+      linkBox.append(input,copy,open);$("formStatus").append(linkBox);
+    }catch(err){console.error(err);status("Something went wrong: "+(err.message||"Please check your connection and Supabase setup."),"error")}
+    finally{btn.disabled=false;btn.textContent="Create birthday surprise ✨"}
+  });
+  function confetti(){for(let i=0;i<85;i++){const p=document.createElement("i");p.className="confetti";p.style.left=Math.random()*100+"vw";p.style.background=["#f6a7c1","#d9b7ff","#ffd56b","#8fe3d1","#fff"][i%5];p.style.animationDelay=Math.random()*1.4+"s";p.style.transform=`rotate(${Math.random()*180}deg)`;document.body.append(p);setTimeout(()=>p.remove(),5000)}}
+  function balloons(){for(let i=0;i<9;i++){const b=document.createElement("div");b.className="balloon";b.textContent=["🎈","💗","🎈","✨"][i%4];b.style.left=(5+Math.random()*90)+"vw";b.style.animationDelay=(Math.random()*5)+"s";document.body.append(b);setTimeout(()=>b.remove(),11000)}}
+  async function loadBirthday(id){
+    $("creator").classList.add("hidden");$("experience").classList.remove("hidden");
+    document.body.style.background="var(--bg)";
+    const {data,error}=await supabase.rpc("get_birthday_by_slug",{p_slug:id});
+    if(error||!data||!data.length){$("expName").textContent="Surprise";$("expMessage").textContent="This birthday page could not be found. Please check the link.";return}
+    const b=data[0],theme=themes[b.theme]||themes.romantic;document.body.style.background=theme.bg;document.documentElement.style.setProperty("--accent",theme.accent);document.documentElement.style.setProperty("--accent2",theme.accent2);
+    $("expName").textContent=b.recipient_name||"Friend";$("expMessage").textContent=b.message||"Wishing you a day full of happiness, laughter and beautiful memories. You deserve all the good things in the world!";$("fromLine").textContent=b.sender_name?`WITH LOVE, ${b.sender_name}`:"MADE WITH LOVE";
+    if(b.birthday_date){const d=new Date(b.birthday_date+"T00:00:00");$("expEyebrow").textContent="A SPECIAL DAY · "+d.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});}
+    const gallery=$("gallery");(b.media||[]).forEach(item=>{if(item.type==="audio"){audioEl=new Audio(item.url);audioEl.loop=true;return}let el;if(item.type==="video"){el=document.createElement("video");el.src=item.url;el.controls=true;el.playsInline=true}else{el=document.createElement("img");el.src=item.url;el.alt="Birthday memory";el.loading="lazy"}gallery.append(el)});
+    $("musicToggle").style.display=audioEl?"inline-block":"none";
+    balloons();
+  }
+  $("blowBtn").addEventListener("click",()=>{candlesOut=true;$("candles").textContent="✨  ✨  ✨";$("blowBtn").textContent="Wish made! 💗";$("expMessage").textContent+="\n\nMake a wish — may it find its way to you.";confetti();});
+  $("surpriseBtn").addEventListener("click",()=>{confetti();balloons()});
+  $("musicToggle").addEventListener("click",async()=>{if(!audioEl)return;if(audioEl.paused){try{await audioEl.play();$("musicToggle").textContent="♫ Pause music"}catch{$("musicToggle").textContent="Tap to play music"}}else{audioEl.pause();$("musicToggle").textContent="♫ Play music"}});
+  const id=new URLSearchParams(location.search).get("id");if(id)loadBirthday(id);else setTheme("romantic");
+})();
 </script>
 </body>
 </html>
