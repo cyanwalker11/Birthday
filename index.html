@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160f24">
+<title>Birthday Surprise — Make their day magical</title>
+<style>
+:root{--bg:#120d1d;--panel:#21172e;--pink:#ff78ad;--peach:#ffc49b;--text:#fff7fb;--muted:#c9b8cc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 5%,#482341 0,transparent 32%),radial-gradient(circle at 5% 35%,#29204a 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{max-width:1120px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:.3px}.logo span{color:var(--pink)}.nav{color:var(--muted);font-size:14px}
+main{max-width:1120px;margin:auto;padding:42px 24px 80px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;min-height:520px}
+.eyebrow{display:inline-block;border:1px solid #74405f;border-radius:999px;padding:8px 13px;color:#ffd1e3;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-2.5px;margin:22px 0 18px}.gradient{background:linear-gradient(90deg,#ff8dbb,#ffd0a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:17px;line-height:1.7;max-width:540px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+button,.button{border:0;border-radius:14px;padding:14px 20px;font-weight:750;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.primary{background:linear-gradient(110deg,var(--pink),var(--peach));color:#281323;box-shadow:0 10px 30px #ff78ad33}.secondary{background:#ffffff10;color:var(--text);border:1px solid #ffffff25}
+.scene{min-height:390px;border:1px solid #ffffff20;border-radius:30px;background:linear-gradient(145deg,#432344,#211c3d 55%,#171329);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 25px 80px #0006}
+.scene:before,.scene:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.7}.scene:before{width:220px;height:220px;background:#ff79ae33;top:-80px;right:-50px}.scene:after{width:190px;height:190px;background:#ffc49b22;bottom:-75px;left:-55px}
+.cake-wrap{position:relative;text-align:center;z-index:1}.cake{font-size:112px;filter:drop-shadow(0 15px 22px #0007);animation:float 3s ease-in-out infinite}.cake-caption{font-family:Georgia,serif;font-size:27px;color:#ffe0ec;margin-top:8px}.spark{position:absolute;font-size:24px;animation:twinkle 2s infinite alternate}.s1{top:16%;left:17%}.s2{top:25%;right:15%;animation-delay:.5s}.s3{bottom:18%;right:20%;animation-delay:1s}.s4{bottom:24%;left:15%;animation-delay:.8s}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}@keyframes twinkle{to{transform:scale(1.4) rotate(20deg);opacity:.5}}
+.section-title{text-align:center;margin:70px 0 28px}.section-title h2{font-size:34px;margin:0 0 10px}.section-title p{color:var(--muted);margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:#ffffff09;border:1px solid #ffffff16;border-radius:20px;padding:22px}.feature .emoji{font-size:28px}.feature h3{margin:12px 0 7px}.feature p{color:var(--muted);line-height:1.55;font-size:14px;margin:0}
+.builder{margin-top:76px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}.builder-intro h2{font-size:38px;line-height:1.1;margin:0 0 14px}.builder-intro p{color:var(--muted);line-height:1.7}.form-card{background:#ffffff0d;border:1px solid #ffffff20;border-radius:24px;padding:24px}
+label{display:block;font-size:13px;color:#f4dce8;margin:15px 0 7px}input,textarea{width:100%;padding:13px 14px;border:1px solid #ffffff25;border-radius:12px;background:#130f20;color:white;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--pink)}textarea{min-height:100px;resize:vertical}.hint{font-size:12px;color:#bdaec3;margin-top:7px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{margin-top:15px;color:#ffd1e3;font-size:13px;line-height:1.5}
+footer{border-top:1px solid #ffffff18;text-align:center;padding:25px;color:#a99bad;font-size:13px;margin-top:70px}
+@media(max-width:760px){.hero,.builder{grid-template-columns:1fr}.hero{padding-top:15px;gap:28px}.scene{min-height:310px}.features{grid-template-columns:1fr}.nav{display:none}main{padding-top:20px}.builder-intro h2{font-size:32px}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">🎂 Birthday<span>Surprise</span></div><div class="nav">Make a moment they’ll remember ✨</div></header>
+<main>
+<section class="hero">
+ <div>
+  <span class="eyebrow">A little magic, made by you</span>
+  <h1>Turn a birthday into a <span class="gradient">beautiful surprise.</span></h1>
+  <p class="lead">Create a personal birthday experience with photos, heartfelt words, music and delightful little moments — then share it with someone special.</p>
+  <div class="actions"><a class="button primary" href="#create">Create a surprise <span aria-hidden="true">&nbsp;→</span></a><a class="button secondary" href="#how">See what’s inside</a></div>
+ </div>
+ <div class="scene" aria-label="Birthday cake illustration">
+  <span class="spark s1">✦</span><span class="spark s2">♡</span><span class="spark s3">✧</span><span class="spark s4">✦</span>
+  <div class="cake-wrap"><div class="cake">🎂</div><div class="cake-caption">A surprise just for you</div></div>
+ </div>
+</section>
+<section id="how">
+ <div class="section-title"><h2>Make it personal</h2><p>Little details that make the moment feel truly theirs.</p></div>
+ <div class="features">
+  <article class="feature"><div class="emoji">📸</div><h3>Your memories</h3><p>Add favourite photos and short videos to make the surprise personal.</p></article>
+  <article class="feature"><div class="emoji">💌</div><h3>Your words</h3><p>Write a heartfelt note that appears as part of the experience.</p></article>
+  <article class="feature"><div class="emoji">🎶</div><h3>Your soundtrack</h3><p>Add a song to give the birthday moment its own atmosphere.</p></article>
+  <article class="feature"><div class="emoji">🕯️</div><h3>Make a wish</h3><p>Interactive cake and candle moments for the birthday person.</p></article>
+  <article class="feature"><div class="emoji">🎈</div><h3>Surprise effects</h3><p>Animated balloons, confetti and joyful transitions.</p></article>
+  <article class="feature"><div class="emoji">🔗</div><h3>One special link</h3><p>Share the finished birthday experience privately with its recipient.</p></article>
+ </div>
+</section>
+<section class="builder" id="create">
+ <div class="builder-intro"><span class="eyebrow">Start creating</span><h2>Make their day unforgettable.</h2><p>Enter a few details to begin. This first version is a design preview; online saving and unique share links will be connected in the next setup step.</p></div>
+ <form class="form-card" id="birthdayForm">
+  <h3 style="margin:0 0 5px">Birthday details</h3>
+  <div class="form-row"><div><label for="recipient">Birthday person's name</label><input id="recipient" placeholder="e.g. Aanya" required maxlength="40"></div><div><label for="sender">Your name</label><input id="sender" placeholder="e.g. From Cyan" maxlength="40"></div></div>
+  <label for="message">Your birthday message</label><textarea id="message" placeholder="Write something special..." maxlength="1000"></textarea>
+  <div class="form-row"><div><label for="date">Birthday date</label><input id="date" type="date"></div><div><label for="theme">Surprise mood</label><input id="theme" placeholder="e.g. dreamy, funny"></div></div>
+  <label for="photos">Choose photos (preview only for now)</label><input id="photos" type="file" accept="image/*" multiple>
+  <div class="hint">You’ll be able to add music, videos and more in the next version.</div>
+  <button class="primary" type="submit" style="width:100%;margin-top:20px">Preview my birthday surprise ✨</button>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+ </form>
+</section>
+</main>
+<footer>Made with love, for birthday moments. · Free birthday-only project</footer>
+<script>
+document.getElementById('birthdayForm').addEventListener('submit', function(e){
+ e.preventDefault();
+ const name=document.getElementById('recipient').value.trim();
+ const message=document.getElementById('message').value.trim();
+ const sender=document.getElementById('sender').value.trim();
+ const status=document.getElementById('status');
+ if(!name){status.textContent="Please enter the birthday person's name.";return;}
+ status.textContent=`Preview details saved in this page: Happy Birthday, ${name}! ${message ? "Your message is ready." : "You can add a personal message anytime."} ${sender ? "From "+sender+"." : ""} Next we’ll connect permanent storage and unique shareable links.`;
+});
+</script>
+</body>
+</html>
